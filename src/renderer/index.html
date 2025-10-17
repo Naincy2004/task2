@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Splitter - AI-Powered Audio Separation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>Song Splitter</h1>
+            </div>
+            <div class="subtitle">AI-Powered Audio Source Separation</div>
+        </header>
+
+        <main class="main-content">
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drop your audio file here</h3>
+                        <p>or click to browse</p>
+                        <button class="browse-btn" id="browseBtn">Choose File</button>
+                    </div>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <i class="fas fa-file-audio"></i>
+                        <div class="file-text">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                        <button class="remove-btn" id="removeFile">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Options -->
+            <section class="options-section">
+                <h3>Separation Options</h3>
+                <div class="options-grid">
+                    <div class="option-card">
+                        <input type="checkbox" id="vocals" checked>
+                        <label for="vocals">
+                            <i class="fas fa-microphone"></i>
+                            <span>Vocals</span>
+                        </label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="drums" checked>
+                        <label for="drums">
+                            <i class="fas fa-drum"></i>
+                            <span>Drums</span>
+                        </label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="bass" checked>
+                        <label for="bass">
+                            <i class="fas fa-guitar"></i>
+                            <span>Bass</span>
+                        </label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="piano" checked>
+                        <label for="piano">
+                            <i class="fas fa-piano"></i>
+                            <span>Piano</span>
+                        </label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="guitar" checked>
+                        <label for="guitar">
+                            <i class="fas fa-guitar"></i>
+                            <span>Guitar</span>
+                        </label>
+                    </div>
+                    <div class="option-card">
+                        <input type="checkbox" id="other" checked>
+                        <label for="other">
+                            <i class="fas fa-music"></i>
+                            <span>Other</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section class="processing-section" id="processingSection" style="display: none;">
+                <div class="processing-content">
+                    <div class="processing-icon">
+                        <i class="fas fa-cog fa-spin"></i>
+                    </div>
+                    <h3 id="processingMessage">Processing your audio...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h3>Separated Tracks</h3>
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will be populated here -->
+                </div>
+                <div class="results-actions">
+                    <button class="download-all-btn" id="downloadAllBtn">
+                        <i class="fas fa-download"></i>
+                        Download All
+                    </button>
+                    <button class="process-another-btn" id="processAnotherBtn">
+                        <i class="fas fa-plus"></i>
+                        Process Another File
+                    </button>
+                </div>
+            </section>
+
+            <!-- Start Processing Button -->
+            <div class="action-section">
+                <button class="process-btn" id="processBtn" disabled>
+                    <i class="fas fa-magic"></i>
+                    Start AI Separation
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Song Splitter. Powered by AI.</p>
+                <div class="footer-links">
+                    <a href="#" id="aboutBtn">About</a>
+                    <a href="#" id="helpBtn">Help</a>
+                    <a href="#" id="settingsBtn">Settings</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>About Song Splitter</h3>
+                <button class="close-btn" id="closeAboutBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Song Splitter uses advanced AI technology to separate audio tracks into individual components:</p>
+                <ul>
+                    <li><strong>Vocals:</strong> Isolate vocal tracks from music</li>
+                    <li><strong>Drums:</strong> Extract drum and percussion elements</li>
+                    <li><strong>Bass:</strong> Separate bass lines and low-frequency instruments</li>
+                    <li><strong>Piano:</strong> Extract piano and keyboard parts</li>
+                    <li><strong>Guitar:</strong> Isolate guitar tracks</li>
+                    <li><strong>Other:</strong> Capture remaining instruments</li>
+                </ul>
+                <p>This technology is powered by machine learning models trained on thousands of songs to provide high-quality separation.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

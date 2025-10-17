@@ -1,0 +1,15 @@
+{
+  "name": "song-splitter-frontend",
+  "version": "1.0.0",
+  "description": "AI Song Splitter Frontend",
+  "scripts": {
+    "build": "babel components --out-dir dist --presets=@babel/preset-react",
+    "watch": "babel components --out-dir dist --presets=@babel/preset-react --watch",
+    "serve": "python server.py"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.0",
+    "@babel/preset-react": "^7.22.0"
+  }
+}
